@@ -11,11 +11,6 @@
 - `backend/src/controllers/adminProductController.js`
 - `backend/src/routes/adminRoutes.js`
 
-**Acceptance criteria**
-- [ ] All admin routes require auth middleware and appropriate role checks
-- [ ] Error responses are consistent (status + message JSON)
-- [ ] Add short endpoint notes to root `README.md` (admin section) or `docs/backend-api.md`
-
 ---
 
 ## Role 2 — Auth/JWT + env example keys (Backend)
