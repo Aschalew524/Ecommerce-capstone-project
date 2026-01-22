@@ -1,5 +1,10 @@
 # Ecommerce Capstone Project
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Ecommerce-Store-%2300b894?style=for-the-badge&logo=shopify&logoColor=white" alt="Ecommerce Store Badge" />
+  <img src="https://img.shields.io/badge/Stack-Node.js%20%7C%20React%20%7C%20Python-%233498db?style=for-the-badge&logo=react&logoColor=white" alt="Tech Stack Badge" />
+</p>
+
 Modern full?stack ecommerce application with authentication, cart & checkout flow, admin dashboard, and a separate recommendation microservice.
 
 This README is your complete guide to:
