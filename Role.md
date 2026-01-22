@@ -1,6 +1,6 @@
 ## Role 1 — Admin API hardening + docs (Backend)
 
-**Title:** Admin endpoints review (category/order/product) + role protection + API notes  
+***Title:*** Admin endpoints review (category/order/product) + role protection + API notes  
 **Assignee:** Aschalew Abayneh  
 **Reviewer:** Abel Gebru   
 **Suggested branch:** `feature/backend-admin-api`
@@ -151,9 +151,9 @@
 - `frontend/src/main.tsx`
 
 **Acceptance criteria**
-- [ ] All main flows work end-to-end with backend running
-- [ ] Any broken routes/links are fixed or logged with screenshots
-- [ ] Pages use shared API base URL approach (no new hardcoded localhost)
+- [] All main flows work end-to-end with backend running
+- [] Any broken routes/links are fixed or logged with screenshots
+- [] Pages use shared API base URL approach (no new hardcoded localhost)
 
 ---
 
