@@ -143,7 +143,7 @@
 **Title:** Page flows + routing verification (landing→search→preview→cart→shipping→reviews)  
 **Assignee:** Daniel Birhanu  
 **Reviewer:** Abel Birhanu  
-**Suggested branch:** `feature/frontend-pages-routing`
+**Suggested branch:**`feature/frontend-pages-routing`
 
 **Scope**
 - `frontend/src/pages/*`
