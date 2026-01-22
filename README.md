@@ -15,7 +15,7 @@ This README is your complete guide to:
 
 ---
 
-## Overview
+## Overview <img src="https://img.shields.io/badge/-Overview-%23fdcb6e?style=flat-square&logo=readme&logoColor=white" alt="Overview Icon" />
 
 This project is a capstone?level ecommerce platform built with:
 - **Backend**: Node.js/Express with a modular controller?route?model structure
@@ -32,7 +32,7 @@ Core capabilities:
 
 ---
 
-## Tech Stack
+## Tech Stack <img src="https://img.shields.io/badge/-Tech%20Stack-%23e17055?style=flat-square&logo=stackshare&logoColor=white" alt="Tech Stack Icon" />
 
 - **Backend**
   - Node.js, Express
@@ -53,7 +53,7 @@ Core capabilities:
 
 ---
 
-## Project Structure
+## Project Structure <img src="https://img.shields.io/badge/-Architecture-%236c5ce7?style=flat-square&logo=sitemap&logoColor=white" alt="Architecture Icon" />
 
 High?level layout:
 
@@ -133,7 +133,7 @@ Under `recommendation/`:
 
 ---
 
-## Getting Started
+## Getting Started <img src="https://img.shields.io/badge/-Getting%20Started-%2300b894?style=flat-square&logo=rocket&logoColor=white" alt="Getting Started Icon" />
 
 ### Prerequisites
 
@@ -149,7 +149,7 @@ Under `recommendation/`:
 
 ---
 
-## Setup & Installation
+## Setup & Installation <img src="https://img.shields.io/badge/-Setup-%23ff7675?style=flat-square&logo=wrench&logoColor=white" alt="Setup Icon" />
 
 ### 1. Clone the repository
 
