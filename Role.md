@@ -2,7 +2,7 @@
 
 **Title:** Admin endpoints review (category/order/product) + role protection + API notes  
 **Assignee:** Aschalew Abayneh  
-**Reviewer:** Abel Gebru  
+**Reviewer:** Abel Gebru   
 **Suggested branch:** `feature/backend-admin-api`
 
 **Scope (files/folders)**
