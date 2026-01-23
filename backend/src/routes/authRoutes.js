@@ -3,6 +3,7 @@ const router = express.Router();
 const { registerUser, loginUser, logoutUser, getMe } = require("../controllers/authController");
 const { protect } = require("../middleware/auth");
 const upload = require("../middleware/uploadAvatar");
+const multer = require("multer");
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);
