@@ -191,8 +191,8 @@
 **Suggested branch:** `chore/repo-readiness`
 
 **Scope**
-- Root `README.md` (run instructions)
-- `.gitignore` / asset policies
+- Root `README.md` (run instructions update it)
+- `.gitignore` / asset policies check and update
 - Decide policy for `backend/uploads/**` (commit or ignore)
 
 **Acceptance criteria**
