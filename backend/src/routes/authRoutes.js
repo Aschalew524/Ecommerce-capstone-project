@@ -11,16 +11,22 @@ router.post("/logout", logoutUser);
 router.get("/me", protect, getMe);
 
 
+// avatar upload
 router.post("/avatar", protect, upload.single("avatar"), async (req, res) => {
     try {
+
         const url = `${req.protocol}://${req.get("host")}/uploads/avatars/${req.file.filename}`;
         req.user.avatar = url;
         await req.user.save();
         res.json({ avatar: url });
 
+
     } catch (err) {
+        // log error
         console.error("Avatar upload failed:", err);
+
         res.status(500).json({ message: "Failed to upload avatar" });
+
     }
 });
 
