@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Recommendation</title>
+</head>
+<body>
+    <h1>Get Product Recommendations</h1>
+    <form id="recommendation-form">
+        <label for="product_name">Product Name:</label>
+        <input type="text" id="product_name" name="product_name" required>
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    <h2>Recommendations:</h2>
+    <ul id="recommendations-list"></ul>
+
+    <script>
+        document.getElementById('recommendation-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const productName = document.getElementById('product_name').value;
+            const recommendationsList = document.getElementById('recommendations-list');
+
+            recommendationsList.innerHTML = '<li>Loading...</li>';
+
+            try {
+                const response = await fetch('/recommend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ product_name: productName })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'An error occurred');
+                }
+
+                const recommendations = await response.json();
+
+                recommendationsList.innerHTML = '';
+                if (recommendations.length > 0) {
+                    recommendations.forEach(rec => {
+                        const listItem = document.createElement('li');
+                        listItem.textContent = `Product: ${rec.name}, Score: ${rec.score.toFixed(4)}`;
+                        recommendationsList.appendChild(listItem);
+                    });
+                } else {
+                    recommendationsList.innerHTML = '<li>No recommendations found.</li>';
+                }
+            } catch (error) {
+                recommendationsList.innerHTML = `<li>Error: ${error.message}</li>`;
+            }
+        });
+    </script>
+</body>
+</html>
