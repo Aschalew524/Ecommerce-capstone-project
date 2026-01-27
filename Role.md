@@ -1,8 +1,8 @@
 ## Role 1 — Admin API hardening + docs (Backend)
 
-**Title:** Admin endpoints review (category/order/product) + role protection + API notes  
+***Title:*** Admin endpoints review (category/order/product) + role protection + API notes  
 **Assignee:** Aschalew Abayneh  
-**Reviewer:** Abel Gebru  
+**Reviewer:** Abel Gebru   
 **Suggested branch:** `feature/backend-admin-api`
 
 **Scope (files/folders)**
@@ -10,11 +10,6 @@
 - `backend/src/controllers/adminOrderController.js`
 - `backend/src/controllers/adminProductController.js`
 - `backend/src/routes/adminRoutes.js`
-
-**Acceptance criteria**
-- [ ] All admin routes require auth middleware and appropriate role checks
-- [ ] Error responses are consistent (status + message JSON)
-- [ ] Add short endpoint notes to root `README.md` (admin section) or `docs/backend-api.md`
 
 ---
 
@@ -148,7 +143,7 @@
 **Title:** Page flows + routing verification (landing→search→preview→cart→shipping→reviews)  
 **Assignee:** Daniel Birhanu  
 **Reviewer:** Abel Birhanu  
-**Suggested branch:** `feature/frontend-pages-routing`
+**Suggested branch:**`feature/frontend-pages-routing`
 
 **Scope**
 - `frontend/src/pages/*`
@@ -156,9 +151,9 @@
 - `frontend/src/main.tsx`
 
 **Acceptance criteria**
-- [ ] All main flows work end-to-end with backend running
-- [ ] Any broken routes/links are fixed or logged with screenshots
-- [ ] Pages use shared API base URL approach (no new hardcoded localhost)
+- [] All main flows work end-to-end with backend running
+- [] Any broken routes/links are fixed or logged with screenshots
+- [] Pages use shared API base URL approach (no new hardcoded localhost)
 
 ---
 
