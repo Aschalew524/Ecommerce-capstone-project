@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import { Bell, CheckCircle } from 'lucide-react';
 
 interface Product {
@@ -11,16 +12,52 @@ interface Product {
 }
 
 interface PriceAlertProps {
-  product: Product; // pass full product data
+  product?: Product; // optional: can be passed as prop or fetched from URL
 }
 
-const PriceAlert: React.FC<PriceAlertProps> = ({ product }) => {
+const PriceAlert: React.FC<PriceAlertProps> = ({ product: propProduct }) => {
+  const { id } = useParams<{ id: string }>();
+  const [product, setProduct] = useState<Product | null>(propProduct || null);
+  const [loading, setLoading] = useState(!propProduct);
   const [selectedPercentage, setSelectedPercentage] = useState<number | null>(null);
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customPercentage, setCustomPercentage] = useState('');
   const [alertSet, setAlertSet] = useState(false);
   const [alertPercentage, setAlertPercentage] = useState<number | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (propProduct) {
+      setProduct(propProduct);
+      return;
+    }
+
+    if (!id) return;
+
+    const fetchProduct = async () => {
+      try {
+        setLoading(true);
+        const res = await fetch(`http://localhost:5000/api/products/${id}`);
+        if (!res.ok) throw new Error("Failed to fetch product");
+        const data = await res.json();
+        setProduct({
+          id: data._id,
+          name: data.name,
+          description: data.description || "",
+          price: data.price,
+          currency: data.currency || "ETB",
+          image: data.image ? (data.image.startsWith("http") ? data.image : `http://localhost:5000/${data.image}`) : "https://via.placeholder.com/150",
+        });
+      } catch (err) {
+        console.error("Error fetching product:", err);
+        setProduct(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProduct();
+  }, [id, propProduct]);
 
   const presetPercentages = [20, 30, 50];
 
@@ -84,6 +121,22 @@ const PriceAlert: React.FC<PriceAlertProps> = ({ product }) => {
   };
 
   const isAlertReady = selectedPercentage !== null && selectedPercentage > 0;
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-8 flex items-center justify-center">
+        <p className="text-gray-600">Loading product...</p>
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-8 flex items-center justify-center">
+        <p className="text-red-600">Product not found.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">

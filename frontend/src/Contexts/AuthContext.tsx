@@ -12,7 +12,7 @@ interface User {
 interface AuthContextType {
   user: User | null; // null = not logged in
   login: (email: string, password: string) => Promise<boolean>;
-  signup: (name: string, email: string, password: string) => Promise<boolean>;
+  signup: (name: string, email: string, password: string) => Promise<{ success: boolean; message: string }>;
   logout: () => void;
   isLoading: boolean;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;

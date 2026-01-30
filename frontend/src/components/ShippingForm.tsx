@@ -1,9 +1,9 @@
 "use client"
 
 import React, { useState } from "react"
-import { useAuth } from "../contexts/AuthContext"
-import { useCart } from "../contexts/CartContext"
-import type { CartItem } from "../contexts/CartContext"
+import { useAuth } from "../Contexts/AuthContext"
+import { useCart } from "../Contexts/CartContext"
+import type { CartItem } from "../Contexts/CartContext"
 
 interface FormData {
   fullName: string

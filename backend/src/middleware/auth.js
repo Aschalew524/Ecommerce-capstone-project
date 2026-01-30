@@ -1,9 +1,12 @@
+// Authentication & authorization middleware
 const jwt = require("jsonwebtoken");
-const User = require("../models/User"); // make sure your User model has isAdmin field
+const User = require("../models/User"); // ensure User model exposes `isAdmin` when needed
 
 // Protect routes: only logged-in users
 exports.protect = async (req, res, next) => {
-  const token = req.header("Authorization")?.split(" ")[1]; // "Bearer <token>"
+  // Expect header format: "Authorization: Bearer <token>"
+  const authHeader = req.header("Authorization");
+  const token = authHeader ? authHeader.split(" ")[1] : null;
 
   if (!token) {
     return res.status(401).json({ message: "No token, authorization denied" });

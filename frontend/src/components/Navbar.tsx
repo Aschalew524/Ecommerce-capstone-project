@@ -2,10 +2,11 @@
 import React, { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ShoppingCart, User, Search } from "lucide-react";
-import { useAuth } from "../contexts/AuthContext";
-import { useCart } from "../contexts/CartContext";
+import { useAuth } from "../Contexts/AuthContext";
+import { useCart } from "../Contexts/CartContext";
 
-import Logo from "../assets/logo.png";
+// import Logo from "../assets/logo.png";
+const Logo = "https://via.placeholder.com/150x50?text=QuickBuy";
 import Dropdown from "./Userdropdown";
 import UserProfile from "./UserProfile";
 
@@ -43,12 +44,12 @@ const Navbar: React.FC<NavbarProps> = ({ variant = "landing" }) => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-50 flex items-center justify-center px-24 py-4 gap-x-28 bg-transparent">
-        <Link to="/">
+      <nav className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 md:px-8 lg:px-24 py-4 bg-white/95 backdrop-blur-sm shadow-sm">
+        <Link to="/" className="flex-shrink-0">
           <img src={Logo} alt="QuickBuy Logo" className="h-10 w-auto" />
         </Link>
 
-        <div className="flex items-center gap-x-24 bg-[#171931] px-8 py-2 rounded-2xl">
+        <div className="flex items-center gap-x-4 md:gap-x-8 lg:gap-x-12 bg-[#171931] px-4 md:px-6 lg:px-8 py-2 rounded-2xl">
           <NavLink
             to={variant === "dashboard" ? "/dashboard" : "/"}
             className={({ isActive }) =>
@@ -61,12 +62,12 @@ const Navbar: React.FC<NavbarProps> = ({ variant = "landing" }) => {
           </NavLink>
 
           {/* Search Box */}
-          <div className="flex items-center bg-white border border-gray-300 rounded-2xl px-4 py-1 shadow-inner">
-            <Search className="w-4 h-4 text-gray-500" />
+          <div className="flex items-center bg-white border border-gray-300 rounded-2xl px-3 md:px-4 py-1 shadow-inner">
+            <Search className="w-4 h-4 text-gray-500 flex-shrink-0" />
             <input
               type="text"
               placeholder="What are you looking for?"
-              className="bg-transparent outline-none w-72 text-sm ml-2"
+              className="bg-transparent outline-none w-48 md:w-64 lg:w-72 text-sm ml-2"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}

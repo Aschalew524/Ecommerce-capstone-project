@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ShoppingCart, Package, Bell, Star } from "lucide-react";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../Contexts/AuthContext";
 
 interface Product {
   id: string;
@@ -40,7 +40,7 @@ const ProductPreview: React.FC<ProductPreviewProps> = ({ product: propProduct })
             description: data.description,
             price: data.price,
             currency: data.currency || "ETB",
-            image: `http://localhost:5000/${data.image}`,
+            image: data.image ? (data.image.startsWith("http") ? data.image : `http://localhost:5000/${data.image}`) : "https://via.placeholder.com/400x400?text=Product",
           });
         } catch (error) {
           console.error("Error fetching product:", error);
@@ -97,9 +97,12 @@ const handleLeaveReview = () => {
         <div className="relative group">
           <div className="aspect-square bg-[#BFBCBC] rounded-2xl overflow-hidden w-120 h-100 mx-auto py-10 px-15">
             <img
-              src={product.image}
+              src={product.image || "https://via.placeholder.com/400x400?text=Product"}
               alt={product.name}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = "https://via.placeholder.com/400x400?text=Product";
+              }}
             />
           </div>
         </div>

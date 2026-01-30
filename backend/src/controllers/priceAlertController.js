@@ -5,7 +5,7 @@ const auth = require("../middleware/auth");
 // Set a new price alert
 const setPriceAlert = async (req, res) => {
   const { product_id, desired_percent } = req.body;
-  const user_id = req.user.id; // from auth middleware
+  const user_id = req.user._id; // from auth middleware
 
   if (!product_id || !desired_percent) {
     return res.status(400).json({ message: "Please provide product_id and desired_percent" });
