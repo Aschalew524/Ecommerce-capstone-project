@@ -21,7 +21,7 @@ const SimilarProducts: React.FC<SimilarProductsProps> = ({ productName }) => {
   useEffect(() => {
     const fetchSimilar = async () => {
       try {
-        const res = await fetch("http://127.0.0.1:5000/api/recommend", {
+        const res = await fetch("http://localhost:5000/api/recommend", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ product_name: productName }),
@@ -34,7 +34,7 @@ const SimilarProducts: React.FC<SimilarProductsProps> = ({ productName }) => {
             name: p.name,
             price: p.price,
             currency: p.currency,
-            image: p.image ? `http://127.0.0.1:5000/${p.image}` : undefined,
+            image: p.image ? (p.image.startsWith("http") ? p.image : `http://localhost:5000/${p.image}`) : "https://via.placeholder.com/150",
           }));
           setSimilarProducts(mapped);
         }

@@ -1,10 +1,7 @@
-"use client"
-
 import { useState, useEffect } from "react"
-import * as Checkbox from "@radix-ui/react-checkbox"
 import Navbar from "./Navbar"
 import Footer from "./Footer"
-import { useAuth } from "../contexts/AuthContext"
+import { useAuth } from "../Contexts/AuthContext"
 import { useNavigate } from "react-router-dom"
 
 interface CartItem {
@@ -171,18 +168,13 @@ export default function ViewCart({ apiBaseUrl = "http://localhost:5000/api", onC
         {error && <div className={styles.errorAlert}>{error}</div>}
 
         <div className={styles.selectAllContainer}>
-          <Checkbox.Root
+          <input
+            type="checkbox"
             id="select-all"
             checked={allSelected}
-            onCheckedChange={checked => handleSelectAll(!!checked)}
-            className="w-5 h-5 border border-gray-400 rounded flex items-center justify-center data-[state=checked]:bg-gray-900"
-          >
-            <Checkbox.Indicator>
-              <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                <path d="M5 13l4 4L19 7" />
-              </svg>
-            </Checkbox.Indicator>
-          </Checkbox.Root>
+            onChange={(e) => handleSelectAll(e.target.checked)}
+            className="w-5 h-5 border border-gray-400 rounded cursor-pointer"
+          />
           <label htmlFor="select-all" className={styles.selectAllLabel}>Select all items</label>
         </div>
 
@@ -190,18 +182,13 @@ export default function ViewCart({ apiBaseUrl = "http://localhost:5000/api", onC
           {cartItems.map(item => (
             <div key={item.cartItemId} className={styles.itemCard}>
               <div className={styles.itemContent}>
-                <Checkbox.Root
+                <input
+                  type="checkbox"
                   id={`item-${item.cartItemId}`}
                   checked={item.selected}
-                  onCheckedChange={checked => updateItemSelection(item.cartItemId, !!checked)}
-                  className="w-5 h-5 border border-gray-400 rounded flex items-center justify-center data-[state=checked]:bg-gray-900"
-                >
-                  <Checkbox.Indicator>
-                    <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                      <path d="M5 13l4 4L19 7" />
-                    </svg>
-                  </Checkbox.Indicator>
-                </Checkbox.Root>
+                  onChange={(e) => updateItemSelection(item.cartItemId, e.target.checked)}
+                  className="w-5 h-5 border border-gray-400 rounded cursor-pointer"
+                />
 
                 <div className={styles.itemImageContainer}>
                   <img src={item.image} alt={item.name} className={styles.itemImage} />

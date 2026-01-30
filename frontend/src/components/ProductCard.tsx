@@ -1,6 +1,6 @@
 import React from "react";
 import Card from "./ui/Card";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../Contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 type ProductCardProps = {
@@ -28,7 +28,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ id, image, title, description
     <Card className="w-64 rounded-2xl shadow-md bg-gray-50 hover:shadow-xl transition relative group overflow-hidden cursor-pointer">
       {/* Product Content */}
       <div className="flex flex-col items-center transition duration-300 group-hover:blur-sm z-0 p-4">
-        <img src={image} alt={title} className="w-40 h-40 object-contain mb-4" />
+        <img 
+          src={image || "https://via.placeholder.com/160x160?text=Product"} 
+          alt={title} 
+          className="w-40 h-40 object-contain mb-4"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = "https://via.placeholder.com/160x160?text=Product";
+          }}
+        />
         <h2 className="font-semibold text-lg text-black">{title}</h2>
         <p className="text-sm text-gray-600 text-center">{description}</p>
         <p className="mt-2 font-bold text-black">{price} ETB</p>

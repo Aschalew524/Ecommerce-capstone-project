@@ -5,7 +5,7 @@ const Product = require("../models/Product");
 const getProducts = async (req, res) => {
   try {
     const products = await Product.find(); // ✅ use model directly
-    res.json(products); q q
+    res.json(products);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
